@@ -1,0 +1,11 @@
+{
+    "model": "UBC-NLP/MARBERT",
+    "optimizer": "AdamW",
+    "learning_rate": 2e-06,
+    "batch_size": 32,
+    "epochs": 4,
+    "loss_function": "CrossEntropyLoss",
+    "max_length": 64,
+    "best_epoch": 4,
+    "best_validation_f1": 0.7656529516994633
+}
