@@ -1,0 +1,9 @@
+{
+    "experiment": "Internal Pairwise Sarcasm Detection",
+    "dataset": "ArSarCasT Test",
+    "total_pairs": 1390,
+    "accuracy": 0.9237410071942446,
+    "accuracy_percentage": 92.37410071942446,
+    "random_seed": 42,
+    "tie_breaking": "A"
+}
