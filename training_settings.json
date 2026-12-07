@@ -7,5 +7,5 @@
     "loss_function": "CrossEntropyLoss",
     "max_length": 64,
     "best_epoch": 4,
-    "best_validation_f1": 0.7656529516994633
+    "best_validation_f1": 0.7668766876687669
 }

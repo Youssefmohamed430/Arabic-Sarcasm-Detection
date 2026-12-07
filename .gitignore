@@ -1,0 +1,22 @@
+# Local Python environment
+.venv/
+venv/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local notebook backups
+*.ipynb.bak
+
+# Downloaded model checkpoints and generated model artifacts
+marbert_checkpoint/
+**/marbert_checkpoint/
+**/smoke_test_checkpoint/
+
+# Prepared dataset/tokenization outputs
+prepared_data/
+
+# Generated training run export (logs, settings, and copied checkpoint)
+Arabic_Sarcasm_Project/
