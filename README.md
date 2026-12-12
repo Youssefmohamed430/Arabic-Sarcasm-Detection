@@ -325,14 +325,6 @@ Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2
 
 ---
 
-## Future Improvements
-
-- Experiment with different pretrained Arabic Transformer models.
-- Improve sarcasm detection across different Arabic dialects.
-- Perform deeper error analysis.
-- Experiment with alternative classification architectures.
-- Improve generalization on unseen Arabic social media content.
-
 ---
 
 ## License
