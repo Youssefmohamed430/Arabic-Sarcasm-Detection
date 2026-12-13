@@ -191,6 +191,38 @@ This is an internal pairwise evaluation using the ArSarCasT test samples, not th
 
 ---
 
+## Results and Comparison with the Paper
+
+The paper and this project use different datasets and evaluation setups. The paper uses the SemEval-2022 iSarcasmEval Arabic dataset, while this project trains and evaluates on ArSarCasT. The numbers below provide context, but they should not be read as a like-for-like benchmark.
+
+### Task A: Binary Sarcasm Detection
+
+| System and evaluation split | Sarcastic-class F1 | Evaluation context |
+|---|---:|---|
+| AlexU-AL paper, internal test | 0.9000 | Reported in the paper's Table 3 on its own test split |
+| AlexU-AL paper, official test | 0.5076 | Official SemEval-2022 Task A result |
+| This project, MARBERT validation | **0.7669** | Best validation result at epoch 3 on ArSarCasT |
+| This project, TF-IDF + Logistic Regression test | 0.6393 | Held-out ArSarCasT test set |
+
+The MARBERT score here is a validation score, while the paper reports test scores on a different dataset. It is therefore not evidence that either system is better. A direct comparison would require evaluating our MARBERT checkpoint on a compatible iSarcasmEval split using the same protocol.
+
+### Task C: Pairwise Sarcasm Detection
+
+| System and evaluation split | Accuracy | Evaluation context |
+|---|---:|---|
+| AlexU-AL paper | 0.7450 | Official SemEval-2022 Task C test set |
+| This project | **0.9223** | Internal evaluation on 1,390 pairs sampled from the ArSarCasT test set |
+
+The pair construction differs: SemEval Task C pairs a sarcastic tweet with its non-sarcastic rephrase, while this project's pairs combine independently sampled sarcastic and non-sarcastic ArSarCasT examples. The 0.9223 result is an internal experiment and is not directly comparable to the paper's official score.
+
+### Training Trend
+
+The best validation F1 was reached at epoch 3 (0.7669). Training loss continued to decrease through epoch 4, while validation loss rose after epoch 2. This suggests the final epoch did not improve validation performance, so the best checkpoint should be selected using validation F1.
+
+The paper reference is [AlexU-AL at SemEval-2022 Task 6](Docs/2022.semeval-1.125.pdf), especially Tables 3 and 4.
+
+---
+
 ## Technologies Used
 
 - Python
