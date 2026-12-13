@@ -1,5 +1,3 @@
-# Task 3 - MARBERT model for Arabic sarcasm detection
-# labels: 0 = not sarcastic, 1 = sarcastic
 
 import json
 import os
@@ -10,7 +8,6 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer, BertForSequenceClassification
 
-# the settings come from config_model.json so they are written in one place only
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "config_model.json"), encoding="utf-8") as f:
     config = json.load(f)
@@ -21,17 +18,14 @@ MAX_LENGTH = config["max_length"]
 
 
 def get_device():
-    # use the GPU when there is one, otherwise the CPU
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def load_tokenizer(path_or_name=MODEL_NAME):
-    # path_or_name can be the hub name or a folder we saved before
     return AutoTokenizer.from_pretrained(path_or_name)
 
 
 def load_model(path_or_name=MODEL_NAME, device=None):
-    # MARBERT plus one linear layer on top that gives 2 scores (one per class)
     device = device or get_device()
     id2label = {int(k): v for k, v in config["label_map"].items()}
     label2id = {v: k for k, v in id2label.items()}
@@ -42,12 +36,10 @@ def load_model(path_or_name=MODEL_NAME, device=None):
 
 
 def load_model_and_tokenizer(path_or_name=MODEL_NAME, device=None):
-    # shortcut so Task 4 can get both in one line
     return load_model(path_or_name, device), load_tokenizer(path_or_name)
 
 
 class NpzDataset(Dataset):
-    # reads the token arrays that Task 1 saved (train_tokens.npz and so on)
     def __init__(self, npz_path):
         data = np.load(npz_path)
         self.data = {k: torch.as_tensor(data[k], dtype=torch.long) for k in data.files}
@@ -60,7 +52,6 @@ class NpzDataset(Dataset):
 
 
 class SarcasmDataset(Dataset):
-    # takes raw text and tokenizes it one row at a time, labels are optional
     def __init__(self, texts, labels=None, tokenizer=None):
         self.texts = list(texts)
         self.labels = None if labels is None else [int(x) for x in labels]
@@ -89,7 +80,6 @@ def make_dataloader(dataset, batch_size=32, shuffle=False):
 
 
 def save_model(model, tokenizer, out_dir):
-    # saves the model, the tokenizer and our config in the same folder
     os.makedirs(out_dir, exist_ok=True)
     model.save_pretrained(out_dir)
     tokenizer.save_pretrained(out_dir)
@@ -98,13 +88,11 @@ def save_model(model, tokenizer, out_dir):
 
 
 def load_saved_model(out_dir, device=None):
-    # loads a folder made by save_model (Task 4's checkpoint works the same way)
     return load_model_and_tokenizer(out_dir, device)
 
 
 @torch.no_grad()
 def predict_proba(model, tokenizer, texts, batch_size=32, device=None):
-    # returns softmax probabilities with shape (n, 2), column 1 = chance of sarcasm
     device = device or next(model.parameters()).device
     model.eval()
     loader = make_dataloader(SarcasmDataset(texts, tokenizer=tokenizer), batch_size)
